@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  coordinator:
+    image: postgres:latest
+    container_name: "coordinator_shops"
+    env_file: .env
+    environment:
+      PGDATA: "/var/lib/postgresql/data/pgdata"
+    ports:
+      - "5632:5432"
+    volumes:
+      - ./conf/coordinator/shards.sql:/docker-entrypoint-initdb.d/start.sql
+    depends_on:
+      - shop_1
+      - shop_2
+      - shop_3
+  shop_1:
+    image: postgres:latest
+    container_name: "shop1"
+    env_file: .env
+    environment:
+      PGDATA: "/var/lib/postgresql/data/pgdata"
+    ports:
+      - "5633:5432"
+    volumes:
+      - ./conf/shop1/shards.sql:/docker-entrypoint-initdb.d/start.sql
+
+  shop_2:
+    image: postgres:latest
+    container_name: "shop2"
+    env_file: .env
+    environment:
+      PGDATA: "/var/lib/postgresql/data/pgdata"
+    ports:
+      - "5634:5432"
+    volumes:
+      - ./conf/shop2/shards.sql:/docker-entrypoint-initdb.d/start.sql
+
+  shop_3:
+    image: postgres:latest
+    container_name: "shop3"
+    env_file: .env
+    environment:
+      PGDATA: "/var/lib/postgresql/data/pgdata"
+    ports:
+      - "5635:5432"
+    volumes:
+      - ./conf/shop3/shards.sql:/docker-entrypoint-initdb.d/start.sql
